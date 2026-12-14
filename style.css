@@ -157,3 +157,49 @@ footer {
     padding: 100px 20px;
   }
 }
+
+.resource-icon {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.resource-tag {
+  display: inline-block;
+  color: #00D4FF;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.download-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  background: #1769FF;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.download-btn:hover {
+  background: #00AEEF;
+}
+
+#resourceSearch {
+  width: 100%;
+  max-width: 500px;
+  margin-top: 30px;
+  padding: 15px;
+  background: #111A2E;
+  color: white;
+  border: 1px solid #263653;
+  border-radius: 8px;
+  outline: none;
+}
+
+#resourceSearch:focus {
+  border-color: #1769FF;
+}
+
