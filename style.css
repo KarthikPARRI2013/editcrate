@@ -1,0 +1,159 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #070B16;
+  color: #FFFFFF;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 8%;
+  background: #0B1222;
+}
+
+header h2 {
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+header h2 span,
+.hero h1 span {
+  color: #1769FF;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #00D4FF;
+}
+
+.hero {
+  min-height: 500px;
+  padding: 130px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #111A2E, #070B16);
+}
+
+.tagline {
+  color: #00D4FF;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero p:not(.tagline) {
+  color: #AAB5CC;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.btn {
+  display: inline-block;
+  background: #1769FF;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: #00AEEF;
+}
+
+.resources,
+.about {
+  padding: 80px 8%;
+  text-align: center;
+}
+
+.resources h2,
+.about h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.resources > p,
+.about p {
+  color: #AAB5CC;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.card {
+  background: #111A2E;
+  padding: 35px 20px;
+  border: 1px solid #263653;
+  border-radius: 12px;
+  font-size: 30px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #1769FF;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin: 18px 0 10px;
+}
+
+.card p {
+  color: #AAB5CC;
+  font-size: 14px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #AAB5CC;
+  background: #0B1222;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 100px 20px;
+  }
+}
