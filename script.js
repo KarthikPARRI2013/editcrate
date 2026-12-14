@@ -1,13 +1,19 @@
 
-// EDITCRATE website
-console.log("Welcome to EDITCRATE!");
-
 document.addEventListener("DOMContentLoaded", () => {
-  const cards = document.querySelectorAll(".card");
+  const searchInput = document.getElementById("resourceSearch");
+  const cards = document.querySelectorAll("#resourceCards .card");
 
-  cards.forEach((card) => {
-    card.addEventListener("click", () => {
-      console.log("Selected category:", card.querySelector("h3").textContent);
+  if (!searchInput) return;
+
+  searchInput.addEventListener("input", () => {
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    cards.forEach((card) => {
+      const cardText = card.textContent.toLowerCase();
+
+      card.style.display = cardText.includes(searchText)
+        ? ""
+        : "none";
     });
   });
 });
