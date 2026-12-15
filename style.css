@@ -592,3 +592,27 @@ nav a:hover::after {
   box-shadow: 0 0 20px rgba(57, 255, 112, 0.2);
 }
 
+/* EDITCRATE — Creative Grid Background */
+
+body {
+  background-image:
+    linear-gradient(rgba(57,255,112,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57,255,112,0.025) 1px, transparent 1px);
+  background-size: 55px 55px;
+  background-attachment: fixed;
+}
+
+.hero {
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(57,255,112,0.12),
+      transparent 65%
+    );
+}
+
+.resources {
+  border-top: 1px solid rgba(57,255,112,0.08);
+  border-bottom: 1px solid rgba(57,255,112,0.08);
+}
+
