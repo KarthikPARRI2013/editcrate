@@ -375,3 +375,91 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* EDITCRATE — Animated Hero Upgrade */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%,
+      rgba(57, 255, 112, 0.13),
+      transparent 55%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(57, 255, 112, 0.16);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 70px rgba(57, 255, 112, 0.08),
+    inset 0 0 70px rgba(57, 255, 112, 0.05);
+  animation: heroPulse 5s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(182, 255, 92, 0.08);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: heroRotate 25s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero h1 {
+  animation: heroTextIn 1s ease both;
+}
+
+.hero .tagline {
+  animation: heroTextIn 0.7s ease both;
+}
+
+.hero .btn {
+  animation: heroTextIn 1.3s ease both;
+}
+
+@keyframes heroPulse {
+  0%, 100% {
+    scale: 0.9;
+    opacity: 0.5;
+  }
+  50% {
+    scale: 1.08;
+    opacity: 1;
+  }
+}
+
+@keyframes heroRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes heroTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
