@@ -203,3 +203,26 @@ footer {
   border-color: #1769FF;
 }
 
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  border: 1px solid #263653;
+  border-radius: 7px;
+  background: #111A2E;
+  color: white;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #1769FF;
+  border-color: #1769FF;
+}
+
