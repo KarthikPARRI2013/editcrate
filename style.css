@@ -616,3 +616,50 @@ body {
   border-bottom: 1px solid rgba(57,255,112,0.08);
 }
 
+/* Resource Category Grid */
+
+.category-grid {
+  max-width: 1100px;
+  margin: 45px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.category-card {
+  padding: 25px;
+  background: linear-gradient(145deg, #14291D, #0C1911);
+  border: 1px solid rgba(57,255,112,0.13);
+  border-radius: 14px;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--green);
+  box-shadow: 0 10px 30px rgba(57,255,112,0.1);
+}
+
+.category-card span {
+  font-size: 30px;
+}
+
+.category-card h3 {
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+.category-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
