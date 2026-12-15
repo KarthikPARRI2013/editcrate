@@ -538,3 +538,57 @@ footer {
 .card:hover h3 {
   color: var(--lime);
 }
+/* EDITCRATE — Premium Navigation & Buttons */
+
+header {
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+header:hover {
+  border-bottom-color: rgba(57, 255, 112, 0.2);
+}
+
+nav a {
+  position: relative;
+  padding-bottom: 5px;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(57, 255, 112, 0.12);
+}
+
+.btn:hover {
+  box-shadow: 0 0 30px rgba(57, 255, 112, 0.3);
+}
+
+.filter-btn,
+.download-btn {
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  transform: translateY(-3px);
+}
+
+.download-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(57, 255, 112, 0.2);
+}
+
