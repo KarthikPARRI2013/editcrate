@@ -463,3 +463,78 @@ footer {
     transform: translateY(0);
   }
 }
+
+/* EDITCRATE — Premium Resource Cards */
+
+.cards {
+  perspective: 1000px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 48, 32, 0.95),
+    rgba(9, 23, 14, 0.98)
+  );
+  border: 1px solid rgba(57, 255, 112, 0.12);
+  backdrop-filter: blur(15px);
+  transition: transform 0.4s ease,
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(57, 255, 112, 0.08),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  left: 140%;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(57, 255, 112, 0.65);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(57, 255, 112, 0.1);
+}
+
+.resource-icon {
+  display: inline-flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(57, 255, 112, 0.09);
+  border: 1px solid rgba(57, 255, 112, 0.2);
+  transition: transform 0.4s ease;
+}
+
+.card:hover .resource-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.card h3 {
+  transition: color 0.3s ease;
+}
+
+.card:hover h3 {
+  color: var(--lime);
+}
