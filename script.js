@@ -2,12 +2,12 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   // =====================================
-  // EDITCRATE RESOURCE LIBRARY
+  // EDITCRATE RESOURCE DATABASE
   // =====================================
 
   const resources = [
 
-    // PREMIERE PRO RESOURCES
+    // PREMIERE PRO
     {
       name: "Free Premiere Pro Templates",
       description: "Download editable titles, openers, transitions and project templates.",
@@ -44,7 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
       url: "https://www.adobe.com/creativecloud/video/discover/video-filters.html"
     },
 
-    // AFTER EFFECTS RESOURCES
+
+    // AFTER EFFECTS
     {
       name: "Video Copilot",
       description: "Explore After Effects tutorials, tools and resources.",
@@ -74,7 +75,8 @@ document.addEventListener("DOMContentLoaded", () => {
       url: "https://mixkit.co/free-stock-video/"
     },
 
-    // DAVINCI RESOLVE RESOURCES
+
+    // DAVINCI RESOLVE
     {
       name: "Blackmagic Design Training",
       description: "Official DaVinci Resolve training guides and lessons.",
@@ -94,38 +96,304 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // =====================================
+  // SOFTWARE CATEGORY DATABASE
+  // =====================================
+
+  const softwareCategories = {
+
+    premiere: {
+      title: "ADOBE PREMIERE PRO",
+      description: "Find the right resources for your next edit.",
+
+      categories: [
+        {
+          id: "plugins",
+          name: "Plugins",
+          icon: "🧩",
+          description: "Powerful editing tools."
+        },
+        {
+          id: "presets",
+          name: "Presets",
+          icon: "🎬",
+          description: "Speed up your workflow."
+        },
+        {
+          id: "luts",
+          name: "LUTs",
+          icon: "🎨",
+          description: "Creative color grading."
+        },
+        {
+          id: "transitions",
+          name: "Transitions",
+          icon: "✨",
+          description: "Smooth video transitions."
+        },
+        {
+          id: "sound-effects",
+          name: "Sound Effects",
+          icon: "🔊",
+          description: "Sounds for your edits."
+        },
+        {
+          id: "overlays",
+          name: "Overlays",
+          icon: "🖼️",
+          description: "Creative visual elements."
+        },
+        {
+          id: "templates",
+          name: "Templates",
+          icon: "📦",
+          description: "Ready-to-use projects."
+        },
+        {
+          id: "fonts",
+          name: "Fonts",
+          icon: "🔤",
+          description: "Typography for creators."
+        }
+      ]
+    },
+
+
+    aftereffects: {
+      title: "ADOBE AFTER EFFECTS",
+      description: "Discover tools for animation and motion graphics.",
+
+      categories: [
+        {
+          id: "plugins",
+          name: "Plugins",
+          icon: "🧩",
+          description: "Powerful creative tools."
+        },
+        {
+          id: "presets",
+          name: "Animation Presets",
+          icon: "🎬",
+          description: "Create animations faster."
+        },
+        {
+          id: "templates",
+          name: "Templates",
+          icon: "📦",
+          description: "Ready-made motion projects."
+        },
+        {
+          id: "overlays",
+          name: "Overlays",
+          icon: "🖼️",
+          description: "Visual effects and elements."
+        },
+        {
+          id: "transitions",
+          name: "Transitions",
+          icon: "✨",
+          description: "Dynamic scene transitions."
+        }
+      ]
+    },
+
+
+    davinci: {
+      title: "DAVINCI RESOLVE",
+      description: "Explore tools for editing and color grading.",
+
+      categories: [
+        {
+          id: "luts",
+          name: "LUTs",
+          icon: "🎨",
+          description: "Creative color looks."
+        },
+        {
+          id: "color-grading",
+          name: "Color Grading",
+          icon: "🌈",
+          description: "Enhance your footage."
+        },
+        {
+          id: "transitions",
+          name: "Transitions",
+          icon: "✨",
+          description: "Smooth editing transitions."
+        },
+        {
+          id: "effects",
+          name: "Effects",
+          icon: "⚡",
+          description: "Creative visual effects."
+        },
+        {
+          id: "templates",
+          name: "Templates",
+          icon: "📦",
+          description: "Ready-to-use projects."
+        },
+        {
+          id: "sound-effects",
+          name: "Sound Effects",
+          icon: "🔊",
+          description: "Audio for your edits."
+        }
+      ]
+    }
+
+  };
+
+
+  // =====================================
   // HTML ELEMENTS
   // =====================================
 
-  const searchInput = document.getElementById("resourceSearch");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const categoryLinks = document.querySelectorAll("[data-category-link]");
-  const resourceGrid = document.getElementById("resourceGrid");
-  const emptyState = document.getElementById("emptyState");
-  const resultCount = document.getElementById("resultCount");
+  const searchInput =
+    document.getElementById("resourceSearch");
+
+  const resourceGrid =
+    document.getElementById("resourceGrid");
+
+  const emptyState =
+    document.getElementById("emptyState");
+
+  const resultCount =
+    document.getElementById("resultCount");
+
+  const categoryGrid =
+    document.getElementById("categoryGrid");
+
+  const filterButtons =
+    document.getElementById("filterButtons");
+
+  const categoryTitle =
+    document.getElementById("categorySoftwareTitle");
+
+  const categoryDescription =
+    document.getElementById("categoryDescription");
 
 
   // =====================================
-  // CHECK HTML ELEMENTS
+  // CHECK REQUIRED ELEMENTS
   // =====================================
 
-  if (!searchInput || !resourceGrid || !emptyState || !resultCount) {
-    console.error("EDITCRATE: Required HTML elements are missing.");
+  if (
+    !searchInput ||
+    !resourceGrid ||
+    !emptyState ||
+    !resultCount ||
+    !categoryGrid ||
+    !filterButtons ||
+    !categoryTitle ||
+    !categoryDescription
+  ) {
+    console.error(
+      "EDITCRATE: Required HTML elements are missing."
+    );
     return;
   }
 
 
   // =====================================
-  // FILTER STATE
+  // CURRENT STATE
   // =====================================
 
-  let activeFilter = "all";
   let activeSoftware = "premiere";
+  let activeFilter = "all";
   let searchTerm = "";
 
 
   // =====================================
-  // RENDER RESOURCES
+  // RENDER CATEGORY CARDS
+  // =====================================
+
+  function renderCategories() {
+
+    const currentSoftware =
+      softwareCategories[activeSoftware];
+
+    categoryGrid.innerHTML = "";
+
+    categoryTitle.textContent =
+      currentSoftware.title;
+
+    categoryDescription.textContent =
+      currentSoftware.description;
+
+    currentSoftware.categories.forEach(category => {
+
+      const card = document.createElement("a");
+
+      card.href = "#resource-library";
+      card.className = "category-card";
+      card.dataset.categoryLink = category.id;
+
+      const icon = document.createElement("span");
+      icon.className = "category-icon";
+      icon.textContent = category.icon;
+
+      const title = document.createElement("h3");
+      title.textContent = category.name;
+
+      const description = document.createElement("p");
+      description.textContent = category.description;
+
+      const arrow = document.createElement("span");
+      arrow.className = "category-arrow";
+      arrow.textContent = "↗";
+
+      card.append(
+        icon,
+        title,
+        description,
+        arrow
+      );
+
+      categoryGrid.appendChild(card);
+
+    });
+
+  }
+
+
+  // =====================================
+  // RENDER FILTER BUTTONS
+  // =====================================
+
+  function renderFilters() {
+
+    const currentSoftware =
+      softwareCategories[activeSoftware];
+
+    filterButtons.innerHTML = "";
+
+    const allButton =
+      document.createElement("button");
+
+    allButton.className = "filter-btn active";
+    allButton.dataset.filter = "all";
+    allButton.textContent = "All";
+
+    filterButtons.appendChild(allButton);
+
+    currentSoftware.categories.forEach(category => {
+
+      const button =
+        document.createElement("button");
+
+      button.className = "filter-btn";
+      button.dataset.filter = category.id;
+      button.textContent = category.name;
+
+      filterButtons.appendChild(button);
+
+    });
+
+  }
+
+
+  // =====================================
+  // RENDER RESOURCE CARDS
   // =====================================
 
   function renderResources() {
@@ -147,34 +415,56 @@ document.addEventListener("DOMContentLoaded", () => {
       const matchesSearch =
         searchableText.includes(searchTerm);
 
-      return matchesSoftware && matchesCategory && matchesSearch;
+      return (
+        matchesSoftware &&
+        matchesCategory &&
+        matchesSearch
+      );
 
     });
 
 
     filteredResources.forEach(resource => {
 
-      const card = document.createElement("article");
+      const card =
+        document.createElement("article");
+
       card.className = "resource-card";
 
-      const category = document.createElement("span");
-      category.className = "resource-category";
-      category.textContent = resource.category.replace("-", " ");
+      const category =
+        document.createElement("span");
 
-      const title = document.createElement("h3");
+      category.className = "resource-category";
+
+      category.textContent =
+        resource.category.replace("-", " ");
+
+      const title =
+        document.createElement("h3");
+
       title.textContent = resource.name;
 
-      const description = document.createElement("p");
-      description.textContent = resource.description;
+      const description =
+        document.createElement("p");
 
-      const link = document.createElement("a");
+      description.textContent =
+        resource.description;
+
+      const link =
+        document.createElement("a");
+
       link.className = "resource-link";
       link.textContent = "Visit resource ↗";
       link.href = resource.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
 
-      card.append(category, title, description, link);
+      card.append(
+        category,
+        title,
+        description,
+        link
+      );
 
       resourceGrid.appendChild(card);
 
@@ -182,32 +472,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // EMPTY STATE
-    emptyState.hidden = filteredResources.length > 0;
+    emptyState.hidden =
+      filteredResources.length > 0;
 
     // RESULT COUNT
-    resultCount.textContent = filteredResources.length
-      ? `${filteredResources.length} resource(s) found`
-      : "No resources found";
+    resultCount.textContent =
+      filteredResources.length
+        ? `${filteredResources.length} resource(s) found`
+        : "No resources found";
 
   }
 
 
   // =====================================
-  // CATEGORY FILTER
+  // CHANGE CATEGORY FILTER
   // =====================================
 
   function setFilter(category) {
 
     activeFilter = category;
 
-    filterButtons.forEach(button => {
+    filterButtons
+      .querySelectorAll(".filter-btn")
+      .forEach(button => {
 
-      button.classList.toggle(
-        "active",
-        button.dataset.filter === category
-      );
+        button.classList.toggle(
+          "active",
+          button.dataset.filter === category
+        );
 
-    });
+      });
 
     renderResources();
 
@@ -215,10 +509,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // =====================================
-  // SOFTWARE SWITCHING
+  // CHANGE SOFTWARE
   // =====================================
 
   function setSoftware(software) {
+
+    if (!softwareCategories[software]) {
+      return;
+    }
 
     activeSoftware = software;
     activeFilter = "all";
@@ -226,15 +524,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     searchInput.value = "";
 
-    filterButtons.forEach(button => {
-
-      button.classList.toggle(
-        "active",
-        button.dataset.filter === "all"
-      );
-
-    });
-
+    renderCategories();
+    renderFilters();
     renderResources();
 
   }
@@ -246,7 +537,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   searchInput.addEventListener("input", event => {
 
-    searchTerm = event.target.value.trim().toLowerCase();
+    searchTerm =
+      event.target.value.trim().toLowerCase();
 
     renderResources();
 
@@ -254,56 +546,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // =====================================
-  // FILTER BUTTONS
+  // FILTER BUTTON CLICKS
   // =====================================
 
-  filterButtons.forEach(button => {
+  filterButtons.addEventListener("click", event => {
 
-    button.addEventListener("click", () => {
+    const button =
+      event.target.closest(".filter-btn");
 
-      setFilter(button.dataset.filter);
+    if (!button) {
+      return;
+    }
 
-    });
+    setFilter(button.dataset.filter);
 
   });
 
 
   // =====================================
-  // CATEGORY CARDS
+  // CATEGORY CARD CLICKS
   // =====================================
 
-  categoryLinks.forEach(link => {
+  categoryGrid.addEventListener("click", event => {
 
-    link.addEventListener("click", () => {
+    const card =
+      event.target.closest("[data-category-link]");
 
-      setFilter(link.dataset.categoryLink);
+    if (!card) {
+      return;
+    }
 
-    });
+    setFilter(card.dataset.categoryLink);
 
   });
 
 
   // =====================================
-  // SOFTWARE CARDS
+  // SOFTWARE CARD CLICKS
   // =====================================
 
-  const softwareCards = document.querySelectorAll("[data-software]");
+  const softwareCards =
+    document.querySelectorAll("[data-software]");
 
   softwareCards.forEach(card => {
 
     card.addEventListener("click", () => {
 
-      const software = card.dataset.software;
-
-      if (
-        software === "premiere" ||
-        software === "aftereffects" ||
-        software === "davinci"
-      ) {
-
-        setSoftware(software);
-
-      }
+      setSoftware(card.dataset.software);
 
     });
 
@@ -322,36 +611,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if ("IntersectionObserver" in window) {
 
-    const observer = new IntersectionObserver(entries => {
+    const observer =
+      new IntersectionObserver(entries => {
 
-      entries.forEach(entry => {
+        entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
+          if (entry.isIntersecting) {
 
-          navigationLinks.forEach(link => {
+            navigationLinks.forEach(link => {
 
-            link.classList.toggle(
-              "active",
-              link.getAttribute("href") === `#${entry.target.id}`
-            );
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") ===
+                  `#${entry.target.id}`
+              );
 
-          });
+            });
 
-        }
+          }
 
+        });
+
+      }, {
+        rootMargin: "-30% 0px -60% 0px"
       });
 
-    }, {
-      rootMargin: "-30% 0px -60% 0px"
+    sections.forEach(section => {
+      observer.observe(section);
     });
-
-    sections.forEach(section => observer.observe(section));
 
   }
 
 
   // =====================================
-  // INITIAL DISPLAY
+  // INITIALIZE EDITCRATE
   // =====================================
 
   setSoftware("premiere");
