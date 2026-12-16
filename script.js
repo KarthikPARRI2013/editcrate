@@ -1,41 +1,102 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // EDITCRATE RESOURCES
+  // =====================================
+  // EDITCRATE RESOURCE LIBRARY
+  // =====================================
+
   const resources = [
+
+    // PREMIERE PRO RESOURCES
     {
       name: "Free Premiere Pro Templates",
       description: "Download editable titles, openers, transitions and project templates.",
       category: "templates",
+      software: "premiere",
       url: "https://mixkit.co/free-premiere-pro-templates/"
     },
     {
       name: "Free Sound Effects",
       description: "Find whooshes, impacts, ambience and other editing sounds.",
       category: "sound-effects",
+      software: "premiere",
       url: "https://mixkit.co/free-sound-effects/"
     },
     {
-      name: "ProductionCrate Free Plugins",
-      description: "Explore plugins for Premiere Pro and other editing software. Check which plugins are free.",
+      name: "ProductionCrate Plugins",
+      description: "Explore plugins for video editing and motion graphics. Check free availability.",
       category: "plugins",
+      software: "premiere",
       url: "https://www.productioncrate.com/plugins"
     },
     {
       name: "Free Premiere Pro Presets",
       description: "Explore free presets for creative video editing.",
       category: "presets",
+      software: "premiere",
       url: "https://www.shadowcaststudios.com/free-premiere-presets.html"
     },
     {
       name: "Adobe Lumetri Presets Guide",
-      description: "Learn about Premiere Pro's built-in color and video filter presets.",
+      description: "Learn about Premiere Pro color effects and video filters.",
       category: "luts",
+      software: "premiere",
       url: "https://www.adobe.com/creativecloud/video/discover/video-filters.html"
+    },
+
+    // AFTER EFFECTS RESOURCES
+    {
+      name: "Video Copilot",
+      description: "Explore After Effects tutorials, tools and resources.",
+      category: "plugins",
+      software: "aftereffects",
+      url: "https://www.videocopilot.net/"
+    },
+    {
+      name: "Adobe After Effects Tutorials",
+      description: "Learn animation, visual effects and motion graphics.",
+      category: "templates",
+      software: "aftereffects",
+      url: "https://helpx.adobe.com/after-effects/tutorials.html"
+    },
+    {
+      name: "ProductionCrate Visual Effects",
+      description: "Explore visual effects, elements and motion graphics assets.",
+      category: "overlays",
+      software: "aftereffects",
+      url: "https://www.productioncrate.com/"
+    },
+    {
+      name: "Mixkit Free Stock Video",
+      description: "Find free video clips for motion graphics and creative projects.",
+      category: "overlays",
+      software: "aftereffects",
+      url: "https://mixkit.co/free-stock-video/"
+    },
+
+    // DAVINCI RESOLVE RESOURCES
+    {
+      name: "Blackmagic Design Training",
+      description: "Official DaVinci Resolve training guides and lessons.",
+      category: "templates",
+      software: "davinci",
+      url: "https://www.blackmagicdesign.com/products/davinciresolve/training"
+    },
+    {
+      name: "Mixkit Free Stock Music",
+      description: "Explore music for video editing projects.",
+      category: "sound-effects",
+      software: "davinci",
+      url: "https://mixkit.co/free-stock-music/"
     }
+
   ];
 
+
+  // =====================================
   // HTML ELEMENTS
+  // =====================================
+
   const searchInput = document.getElementById("resourceSearch");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const categoryLinks = document.querySelectorAll("[data-category-link]");
@@ -43,33 +104,53 @@ document.addEventListener("DOMContentLoaded", () => {
   const emptyState = document.getElementById("emptyState");
   const resultCount = document.getElementById("resultCount");
 
-  // CHECK REQUIRED ELEMENTS
+
+  // =====================================
+  // CHECK HTML ELEMENTS
+  // =====================================
+
   if (!searchInput || !resourceGrid || !emptyState || !resultCount) {
-    console.error("EDITCRATE: A required HTML element is missing.");
+    console.error("EDITCRATE: Required HTML elements are missing.");
     return;
   }
 
+
+  // =====================================
+  // FILTER STATE
+  // =====================================
+
   let activeFilter = "all";
+  let activeSoftware = "premiere";
   let searchTerm = "";
 
-  // DISPLAY RESOURCES
+
+  // =====================================
+  // RENDER RESOURCES
+  // =====================================
+
   function renderResources() {
 
     resourceGrid.innerHTML = "";
 
     const filteredResources = resources.filter(resource => {
 
+      const matchesSoftware =
+        resource.software === activeSoftware;
+
       const matchesCategory =
-        activeFilter === "all" || resource.category === activeFilter;
+        activeFilter === "all" ||
+        resource.category === activeFilter;
 
       const searchableText =
-        `${resource.name} ${resource.description} ${resource.category}`.toLowerCase();
+        `${resource.name} ${resource.description} ${resource.category} ${resource.software}`.toLowerCase();
 
-      const matchesSearch = searchableText.includes(searchTerm);
+      const matchesSearch =
+        searchableText.includes(searchTerm);
 
-      return matchesCategory && matchesSearch;
+      return matchesSoftware && matchesCategory && matchesSearch;
 
     });
+
 
     filteredResources.forEach(resource => {
 
@@ -94,19 +175,27 @@ document.addEventListener("DOMContentLoaded", () => {
       link.rel = "noopener noreferrer";
 
       card.append(category, title, description, link);
+
       resourceGrid.appendChild(card);
 
     });
 
+
+    // EMPTY STATE
     emptyState.hidden = filteredResources.length > 0;
 
+    // RESULT COUNT
     resultCount.textContent = filteredResources.length
       ? `${filteredResources.length} resource(s) found`
-      : "";
+      : "No resources found";
 
   }
 
-  // FILTER RESOURCES
+
+  // =====================================
+  // CATEGORY FILTER
+  // =====================================
+
   function setFilter(category) {
 
     activeFilter = category;
@@ -124,15 +213,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+
+  // =====================================
+  // SOFTWARE SWITCHING
+  // =====================================
+
+  function setSoftware(software) {
+
+    activeSoftware = software;
+    activeFilter = "all";
+    searchTerm = "";
+
+    searchInput.value = "";
+
+    filterButtons.forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.filter === "all"
+      );
+
+    });
+
+    renderResources();
+
+  }
+
+
+  // =====================================
   // SEARCH
+  // =====================================
+
   searchInput.addEventListener("input", event => {
 
     searchTerm = event.target.value.trim().toLowerCase();
+
     renderResources();
 
   });
 
+
+  // =====================================
   // FILTER BUTTONS
+  // =====================================
+
   filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
@@ -143,7 +267,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
+
+  // =====================================
   // CATEGORY CARDS
+  // =====================================
+
   categoryLinks.forEach(link => {
 
     link.addEventListener("click", () => {
@@ -154,9 +282,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
+
+  // =====================================
+  // SOFTWARE CARDS
+  // =====================================
+
+  const softwareCards = document.querySelectorAll("[data-software]");
+
+  softwareCards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+      const software = card.dataset.software;
+
+      if (
+        software === "premiere" ||
+        software === "aftereffects" ||
+        software === "davinci"
+      ) {
+
+        setSoftware(software);
+
+      }
+
+    });
+
+  });
+
+
+  // =====================================
   // ACTIVE NAVIGATION
-  const navigationLinks = document.querySelectorAll(".site-header nav a");
-  const sections = document.querySelectorAll("main section[id]");
+  // =====================================
+
+  const navigationLinks =
+    document.querySelectorAll(".site-header nav a");
+
+  const sections =
+    document.querySelectorAll("main section[id]");
 
   if ("IntersectionObserver" in window) {
 
@@ -187,8 +349,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+
+  // =====================================
   // INITIAL DISPLAY
-  renderResources();
+  // =====================================
+
+  setSoftware("premiere");
 
   console.log("EDITCRATE loaded successfully!");
 
