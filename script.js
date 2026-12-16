@@ -7,6 +7,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const resources = [
 
+    // EDITCRATE ORIGINAL UPLOADS
+    {
+      name: "EDITCRATE Warm LUT",
+      description: "A warm color-grading LUT for compatible video editing software.",
+      category: "luts",
+      software: "premiere",
+      url: "https://lhkoqkaljirvuhlhqsic.supabase.co/storage/v1/object/public/editcrate-resources/EditCrate_Warm.cube",
+      download: true,
+      fileName: "EditCrate_Warm.cube"
+    },
+
     // PREMIERE PRO
     {
       name: "Free Premiere Pro Templates",
@@ -44,7 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
       url: "https://www.adobe.com/creativecloud/video/discover/video-filters.html"
     },
 
-
     // AFTER EFFECTS
     {
       name: "Video Copilot",
@@ -74,7 +84,6 @@ document.addEventListener("DOMContentLoaded", () => {
       software: "aftereffects",
       url: "https://mixkit.co/free-stock-video/"
     },
-
 
     // DAVINCI RESOLVE
     {
@@ -157,7 +166,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ]
     },
 
-
     aftereffects: {
       title: "ADOBE AFTER EFFECTS",
       description: "Discover tools for animation and motion graphics.",
@@ -195,7 +203,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       ]
     },
-
 
     davinci: {
       title: "DAVINCI RESOLVE",
@@ -454,8 +461,21 @@ document.addEventListener("DOMContentLoaded", () => {
         document.createElement("a");
 
       link.className = "resource-link";
-      link.textContent = "Visit resource ↗";
-      link.href = resource.url;
+
+      if (resource.download) {
+
+        link.textContent = "Download ↓";
+
+        link.href =
+          `${resource.url}?download=${encodeURIComponent(resource.fileName || resource.name)}`;
+
+      } else {
+
+        link.textContent = "Visit resource ↗";
+        link.href = resource.url;
+
+      }
+
       link.target = "_blank";
       link.rel = "noopener noreferrer";
 
