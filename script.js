@@ -1,21 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  // EDITCRATE RESOURCE DATA
-  // Add verified resources here when they are ready.
-
-  const resources = [
-    // Example:
-    // {
-    //   name: "Free Resource Name",
-    //   category: "plugins",
-    //   description: "Describe what this resource does.",
-    //   url: "https://official-website.com"
-    // }
-  ];
+  const resources = [];
 
   const searchInput = document.getElementById("resourceSearch");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const categoryLinks = document.querySelectorAll("[data-category-link]");
+
   const resourceGrid = document.getElementById("resourceGrid");
   const emptyState = document.getElementById("emptyState");
   const resultCount = document.getElementById("resultCount");
@@ -24,21 +14,27 @@ document.addEventListener("DOMContentLoaded", () => {
   let searchTerm = "";
 
   function renderResources() {
+
     resourceGrid.innerHTML = "";
 
     const filteredResources = resources.filter(resource => {
+
       const matchesCategory =
-        activeFilter === "all" || resource.category === activeFilter;
+        activeFilter === "all" ||
+        resource.category === activeFilter;
 
       const searchableText =
         `${resource.name} ${resource.description} ${resource.category}`.toLowerCase();
 
-      const matchesSearch = searchableText.includes(searchTerm);
+      const matchesSearch =
+        searchableText.includes(searchTerm);
 
       return matchesCategory && matchesSearch;
+
     });
 
     filteredResources.forEach(resource => {
+
       const card = document.createElement("article");
       card.className = "resource-card";
 
@@ -60,7 +56,9 @@ document.addEventListener("DOMContentLoaded", () => {
       link.rel = "noopener noreferrer";
 
       card.append(category, title, description, link);
+
       resourceGrid.appendChild(card);
+
     });
 
     emptyState.hidden = filteredResources.length > 0;
@@ -68,70 +66,88 @@ document.addEventListener("DOMContentLoaded", () => {
     resultCount.textContent = filteredResources.length
       ? `${filteredResources.length} resource(s) found`
       : "";
+
   }
 
   function setFilter(category) {
+
     activeFilter = category;
 
     filterButtons.forEach(button => {
-      const isActive = button.dataset.filter === category;
+
+      const isActive =
+        button.dataset.filter === category;
+
       button.classList.toggle("active", isActive);
+
     });
 
     renderResources();
+
   }
 
-  // SEARCH
   searchInput.addEventListener("input", event => {
+
     searchTerm = event.target.value.trim().toLowerCase();
+
     renderResources();
+
   });
 
-  // FILTER BUTTONS
   filterButtons.forEach(button => {
+
     button.addEventListener("click", () => {
+
       setFilter(button.dataset.filter);
+
     });
+
   });
 
-  // CATEGORY NAVIGATION
   categoryLinks.forEach(link => {
+
     link.addEventListener("click", () => {
-      const category = link.dataset.categoryLink;
-      setFilter(category);
+
+      setFilter(link.dataset.categoryLink);
+
     });
+
   });
 
-  // NAVIGATION ACTIVE STATE
-  const navigationLinks = document.querySelectorAll(
-    '.site-header nav a'
-  );
-
-  const sections = document.querySelectorAll(
-    'main section[id]'
-  );
+  const navigationLinks = document.querySelectorAll(".site-header nav a");
+  const sections = document.querySelectorAll("main section[id]");
 
   if ("IntersectionObserver" in window) {
+
     const observer = new IntersectionObserver(entries => {
+
       entries.forEach(entry => {
+
         if (entry.isIntersecting) {
+
           navigationLinks.forEach(link => {
+
             link.classList.toggle(
               "active",
               link.getAttribute("href") === `#${entry.target.id}`
             );
+
           });
+
         }
+
       });
+
     }, {
       rootMargin: "-30% 0px -60% 0px"
     });
 
     sections.forEach(section => observer.observe(section));
+
   }
 
-  // INITIAL LOAD
   renderResources();
 
   console.log("EDITCRATE loaded successfully!");
+
 });
