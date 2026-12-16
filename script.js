@@ -1,37 +1,37 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  const resources = [];
-
-  const searchInput = document.getElementById("resourceSearch");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const categoryLinks = document.querySelectorAll("[data-category-link]");
-
-  const resourceGrid = document.getElementById("resourceGrid");
-  const emptyState = document.getElementById("emptyState");
-  const resultCount = document.getElementById("resultCount");
-
-  let activeFilter = "all";
-  let searchTerm = "";
-
-  function renderResources() {
-
-    resourceGrid.innerHTML = "";
-
-    const filteredResources = resources.filter(resource => {
-
-      const matchesCategory =
-        activeFilter === "all" ||
-        resource.category === activeFilter;
-
-      const searchableText =
-        `${resource.name} ${resource.description} ${resource.category}`.toLowerCase();
-
-      const matchesSearch =
-        searchableText.includes(searchTerm);
-
-      return matchesCategory && matchesSearch;
-
-    });
+ const resources = [
+  {
+    name: "Free Premiere Pro Templates",
+    description: "Download editable titles, openers, transitions and project templates.",
+    category: "templates",
+    url: "https://mixkit.co/free-premiere-pro-templates/"
+  },
+  {
+    name: "Free Sound Effects",
+    description: "Find whooshes, impacts, ambience and other editing sounds.",
+    category: "sound-effects",
+    url: "https://mixkit.co/free-sound-effects/"
+  },
+  {
+    name: "ProductionCrate Free Plugins",
+    description: "Explore free plugins for Premiere Pro and other editing software. Check which plugins are free.",
+    category: "plugins",
+    url: "https://www.productioncrate.com/plugins"
+  },
+  {
+    name: "Free Premiere Pro Presets",
+    description: "Explore free presets for creative video editing.",
+    category: "presets",
+    url: "https://www.shadowcaststudios.com/free-premiere-presets.html"
+  },
+  {
+    name: "Adobe Lumetri Presets Guide",
+    description: "Learn about Premiere Pro's built-in color and video filter presets.",
+    category: "luts",
+    url: "https://www.adobe.com/creativecloud/video/discover/video-filters.html"
+  }
+];
 
     filteredResources.forEach(resource => {
 
