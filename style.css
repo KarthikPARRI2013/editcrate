@@ -908,3 +908,45 @@ nav a.active::after {
 .davinci-icon img {
   display: none;
 }
+
+/* DAVINCI RESOLVE CUSTOM ICON */
+
+.davinci-icon {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  gap: 3px;
+  padding: 12px;
+  background: #202b3b;
+  border: 1px solid #526176;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.davinci-shape {
+  display: block;
+  width: 23px;
+  height: 23px;
+  border-radius: 50% 50% 50% 12%;
+  transform: rotate(-45deg);
+}
+
+.davinci-shape.blue {
+  grid-column: 1 / 3;
+  background: #20c9e8;
+}
+
+.davinci-shape.yellow {
+  background: #e5ed39;
+}
+
+.davinci-shape.red {
+  background: #f34b59;
+}
+
+.davinci-icon.large-icon {
+  width: 80px;
+  height: 80px;
+}
