@@ -950,3 +950,50 @@ nav a.active::after {
   width: 80px;
   height: 80px;
 }
+
+/* EDITCRATE SOFTWARE LAYOUT FIX */
+
+.software-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.software-card {
+  width: 100%;
+  min-height: 180px;
+  height: auto;
+  box-sizing: border-box;
+}
+
+.software-section,
+.coming-section {
+  position: relative;
+  width: 100%;
+  clear: both;
+}
+
+.coming-section {
+  display: block;
+  margin-top: 60px;
+}
+
+.coming-content {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.davinci-icon.large-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+}
+
+@media (max-width: 850px) {
+  .software-grid {
+    grid-template-columns: 1fr;
+  }
+}
