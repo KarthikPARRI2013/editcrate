@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "A warm color-grading LUT for compatible video editing software.",
       category: "luts",
       software: "premiere",
-      url: "https://lhkoqkaljirvuhlhqsic.supabase.co/storage/v1/object/public/editcrate-resources/EditCrate_Warm.cube",
+      url: "https://drive.google.com/file/d/1BAvo3xf84qkn0QIBKuQ_yzmiC9cmCCE2/view?usp=sharing",
       download: true,
       fileName: "EditCrate_Warm.cube"
     },
@@ -466,8 +466,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         link.textContent = "Download ↓";
 
-        link.href =
-          `${resource.url}?download=${encodeURIComponent(resource.fileName || resource.name)}`;
+        // Open the Google Drive sharing page
+        link.href = resource.url;
 
       } else {
 
