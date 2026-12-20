@@ -7,7 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>EDITCRATE | Create. Edit. Elevate.</title>
+
   <meta name="description" content="Discover free video editing resources, plugins, presets, LUTs and creative tools.">
+
   <meta name="theme-color" content="#07110B">
 
   <link rel="stylesheet" href="./style.css">
@@ -17,6 +19,7 @@
 
   <!-- HEADER -->
   <header class="site-header">
+
     <a href="#home" class="logo">EDIT<span>CRATE</span></a>
 
     <nav>
@@ -26,15 +29,19 @@
     </nav>
 
     <a href="#resources" class="header-btn">Explore ↗</a>
+
   </header>
+
 
   <main>
 
     <!-- HERO -->
     <section id="home" class="hero">
+
       <div class="hero-glow"></div>
 
       <div class="hero-content">
+
         <p class="tagline">THE CREATOR'S RESOURCE LIBRARY</p>
 
         <h1>
@@ -48,6 +55,7 @@
         </p>
 
         <div class="hero-actions">
+
           <a href="#resources" class="btn primary-btn">
             Explore Resources ↗
           </a>
@@ -55,19 +63,25 @@
           <a href="#about" class="btn secondary-btn">
             Discover EDITCRATE
           </a>
+
         </div>
 
         <div class="hero-note">
           <span class="status-dot"></span>
           FREE RESOURCES FOR CREATORS
         </div>
+
       </div>
 
       <div class="hero-decoration">
+
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
+
         <div class="orbit-center">EC</div>
+
       </div>
+
     </section>
 
 
@@ -75,9 +89,15 @@
     <section id="resources" class="section software-section">
 
       <div class="section-heading">
+
         <p class="tagline">YOUR CREATIVE TOOLKIT</p>
+
         <h2>Choose Your <span>Software.</span></h2>
-        <p>Select your editing software and explore its resources.</p>
+
+        <p>
+          Select your editing software and explore its resources.
+        </p>
+
       </div>
 
       <div class="software-grid">
@@ -94,6 +114,7 @@
             <p>Plugins, presets, LUTs and more.</p>
             <span class="card-link">Explore resources ↗</span>
           </div>
+
         </a>
 
 
@@ -109,6 +130,7 @@
             <p>Motion graphics and visual effects.</p>
             <span class="card-link">Explore resources ↗</span>
           </div>
+
         </a>
 
 
@@ -118,9 +140,11 @@
            data-software="davinci">
 
           <div class="software-icon davinci-icon">
+
             <span class="davinci-shape blue"></span>
             <span class="davinci-shape yellow"></span>
             <span class="davinci-shape red"></span>
+
           </div>
 
           <div>
@@ -128,9 +152,11 @@
             <p>Color grading and editing tools.</p>
             <span class="card-link">Explore resources ↗</span>
           </div>
+
         </a>
 
       </div>
+
     </section>
 
 
@@ -138,6 +164,7 @@
     <section id="software-categories" class="section category-section">
 
       <div class="section-heading">
+
         <p class="tagline" id="categorySoftwareTitle">
           ADOBE PREMIERE PRO
         </p>
@@ -147,6 +174,7 @@
         <p id="categoryDescription">
           Find the right resources for your next edit.
         </p>
+
       </div>
 
       <div class="category-grid" id="categoryGrid"></div>
@@ -158,6 +186,7 @@
     <section id="resource-library" class="section library-section">
 
       <div class="section-heading">
+
         <p class="tagline">THE RESOURCE LIBRARY</p>
 
         <h2>Find Your <span>Next Tool.</span></h2>
@@ -165,6 +194,7 @@
         <p>
           Search and filter resources in the EDITCRATE library.
         </p>
+
       </div>
 
 
@@ -172,6 +202,7 @@
 
         <!-- SEARCH -->
         <div class="search-box">
+
           <span>⌕</span>
 
           <input
@@ -180,6 +211,7 @@
             placeholder="Search plugins, LUTs, presets..."
             aria-label="Search resources"
           >
+
         </div>
 
 
@@ -195,6 +227,7 @@
 
       <!-- EMPTY STATE -->
       <div id="emptyState" class="empty-state" hidden>
+
         <div class="empty-icon">✦</div>
 
         <h3>Something creative is coming.</h3>
@@ -203,11 +236,16 @@
           We're preparing free resources for this library.
           Check back soon!
         </p>
+
       </div>
 
 
       <!-- RESULT COUNT -->
-      <p id="resultCount" class="result-count" aria-live="polite"></p>
+      <p
+        id="resultCount"
+        class="result-count"
+        aria-live="polite">
+      </p>
 
     </section>
 
@@ -234,6 +272,7 @@
         </span>
 
       </div>
+
     </section>
 
 
@@ -242,8 +281,9 @@
 
       <div class="coming-content">
 
-        <div class="software-icon davinci-icon large-icon"
-             aria-label="DaVinci Resolve icon">
+        <div
+          class="software-icon davinci-icon large-icon"
+          aria-label="DaVinci Resolve icon">
 
           <span class="davinci-shape blue"></span>
           <span class="davinci-shape yellow"></span>
@@ -264,6 +304,7 @@
         </span>
 
       </div>
+
     </section>
 
 
@@ -314,8 +355,14 @@
   </footer>
 
 
-  <!-- JAVASCRIPT -->
- <script src="./script.js?v=3"></script>
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- SUPABASE CONFIGURATION -->
+  <script src="./config.js"></script>
+
+  <!-- WEBSITE JAVASCRIPT -->
+  <script src="./script.js?v=4"></script>
 
 </body>
 </html>
