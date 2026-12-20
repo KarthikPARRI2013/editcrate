@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>EDITCRATE | Admin Dashboard</title>
-
   <meta name="theme-color" content="#07110B">
 
   <link rel="stylesheet" href="./style.css">
@@ -52,11 +51,18 @@
       color: #07110B;
       font-weight: bold;
       cursor: pointer;
+      margin-top: 10px;
     }
 
     .admin-container button:disabled {
       opacity: .6;
       cursor: wait;
+    }
+
+    .admin-container .secondary-btn {
+      background: transparent;
+      color: #B6FF5C;
+      border: 1px solid #39FF70;
     }
 
     #dashboard {
@@ -109,7 +115,19 @@
         required
       >
 
-      <button id="loginBtn" type="button">Login ↗</button>
+      <button id="loginBtn" type="button">
+        Login ↗
+      </button>
+
+      <br>
+
+      <button
+        id="forgotPasswordBtn"
+        class="secondary-btn"
+        type="button"
+      >
+        Forgot Password?
+      </button>
 
       <p id="loginMessage" role="status" aria-live="polite"></p>
 
@@ -128,7 +146,7 @@
 
       <h3>Dashboard</h3>
 
-      <p>Resource management will be added in the next step.</p>
+      <p>Resource management will be added next.</p>
 
       <button id="logoutBtn" type="button">
         Logout
