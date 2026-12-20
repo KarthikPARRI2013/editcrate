@@ -4,16 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>EDITCRATE | Admin Dashboard</title>
   <meta name="theme-color" content="#07110B">
-
   <link rel="stylesheet" href="./style.css">
 
   <style>
     .admin-container {
-      width: min(92%, 650px);
-      margin: 100px auto;
+      width: min(92%, 750px);
+      margin: 70px auto;
       padding: 35px;
       background: #102319;
       border: 1px solid rgba(57,255,112,.2);
@@ -21,26 +19,33 @@
       box-shadow: 0 15px 60px rgba(0,0,0,.3);
     }
 
-    .admin-container h1 {
-      color: #39FF70;
-      margin-bottom: 10px;
-    }
+    .admin-container h1 { color: #39FF70; }
+    .admin-container p { color: #A5B6AA; }
 
-    .admin-container p {
-      color: #A5B6AA;
-    }
-
-    .admin-container input {
+    .admin-container input,
+    .admin-container textarea,
+    .admin-container select {
       display: block;
       width: 100%;
       box-sizing: border-box;
-      margin: 15px 0;
-      padding: 15px;
+      margin: 12px 0 20px;
+      padding: 14px;
       border: 1px solid #294735;
       border-radius: 8px;
       background: #07110B;
       color: white;
       font-size: 15px;
+    }
+
+    .admin-container textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .admin-container label {
+      color: #B6FF5C;
+      display: block;
+      margin-top: 15px;
     }
 
     .admin-container button {
@@ -59,111 +64,154 @@
       cursor: wait;
     }
 
-    .admin-container .secondary-btn {
-      background: transparent;
-      color: #B6FF5C;
-      border: 1px solid #39FF70;
+    .secondary-btn {
+      background: transparent !important;
+      color: #B6FF5C !important;
+      border: 1px solid #39FF70 !important;
     }
 
-    #dashboard {
-      margin-top: 30px;
+    #dashboard { margin-top: 30px; }
+    #loginMessage, #resourceMessage { margin-top: 15px; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
     }
 
-    #loginMessage {
-      margin-top: 15px;
+    .checkbox-row input {
+      width: auto;
+      margin: 0;
     }
 
-    .admin-label {
-      display: block;
-      margin-top: 20px;
-      color: #B6FF5C;
-    }
+    [hidden] { display: none !important; }
 
-    [hidden] {
-      display: none !important;
+    hr {
+      border-color: #294735;
+      margin: 30px 0;
     }
   </style>
 </head>
 
 <body>
 
-  <main class="admin-container">
+<main class="admin-container">
 
-    <h1>EDITCRATE ADMIN</h1>
-    <p>CREATE. MANAGE. ELEVATE.</p>
+  <h1>EDITCRATE ADMIN</h1>
+  <p>CREATE. MANAGE. ELEVATE.</p>
 
-    <!-- LOGIN SECTION -->
-    <section id="loginSection">
+  <!-- LOGIN -->
+  <section id="loginSection">
+    <h2>Admin Login</h2>
 
-      <h2>Admin Login</h2>
+    <label for="email">Admin Email</label>
+    <input id="email" type="email" placeholder="Enter admin email">
 
-      <label class="admin-label" for="email">Email</label>
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Enter password">
+
+    <button id="loginBtn" type="button">Login ↗</button>
+    <br>
+    <button id="forgotPasswordBtn" class="secondary-btn" type="button">
+      Forgot Password?
+    </button>
+
+    <p id="loginMessage" role="status"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" hidden>
+
+    <h2>Welcome, Admin!</h2>
+    <p id="adminEmail"></p>
+
+    <button id="logoutBtn" class="secondary-btn" type="button">
+      Logout
+    </button>
+
+    <hr>
+
+    <!-- ADD RESOURCE FORM -->
+    <h2>Add New Resource</h2>
+
+    <form id="resourceForm">
+
+      <label for="resourceName">Resource Name</label>
       <input
-        id="email"
-        type="email"
-        placeholder="Enter admin email"
-        autocomplete="username"
+        id="resourceName"
+        type="text"
+        placeholder="Example: Cinematic LUT Pack"
         required
       >
 
-      <label class="admin-label" for="password">Password</label>
+      <label for="resourceDescription">Description</label>
+      <textarea
+        id="resourceDescription"
+        placeholder="Describe your resource..."
+        required
+      ></textarea>
+
+      <label for="resourceSoftware">Editing Software</label>
+      <select id="resourceSoftware" required>
+        <option value="">Select software</option>
+        <option value="premiere">Premiere Pro</option>
+        <option value="aftereffects">After Effects</option>
+        <option value="davinci">DaVinci Resolve</option>
+      </select>
+
+      <label for="resourceCategory">Resource Category</label>
+      <select id="resourceCategory" required>
+        <option value="">Select category</option>
+        <option value="plugins">Plugins</option>
+        <option value="presets">Presets</option>
+        <option value="luts">LUTs</option>
+        <option value="templates">Templates</option>
+        <option value="overlays">Overlays</option>
+        <option value="transitions">Transitions</option>
+        <option value="sound-effects">Sound Effects</option>
+        <option value="fonts">Fonts</option>
+        <option value="animation-presets">Animation Presets</option>
+        <option value="color-grading">Color Grading</option>
+        <option value="effects">Effects</option>
+      </select>
+
+      <label for="resourceURL">Google Drive Share Link</label>
       <input
-        id="password"
-        type="password"
-        placeholder="Enter password"
-        autocomplete="current-password"
+        id="resourceURL"
+        type="url"
+        placeholder="https://drive.google.com/file/d/..."
         required
       >
 
-      <button id="loginBtn" type="button">
-        Login ↗
-      </button>
-
-      <br>
-
-      <button
-        id="forgotPasswordBtn"
-        class="secondary-btn"
-        type="button"
+      <label for="resourceFileName">File Name</label>
+      <input
+        id="resourceFileName"
+        type="text"
+        placeholder="Example: Cinematic_LUTs.zip"
+        required
       >
-        Forgot Password?
+
+      <label class="checkbox-row">
+        <input id="resourcePublished" type="checkbox">
+        Publish resource on website
+      </label>
+
+      <button id="addResourceBtn" type="submit">
+        Add Resource +
       </button>
 
-      <p id="loginMessage" role="status" aria-live="polite"></p>
+      <p id="resourceMessage" role="status"></p>
 
-    </section>
+    </form>
 
-    <!-- DASHBOARD SECTION -->
-    <section id="dashboard" hidden>
+  </section>
 
-      <h2>Welcome, Admin!</h2>
+</main>
 
-      <p>You are successfully logged in.</p>
-
-      <p id="adminEmail"></p>
-
-      <hr>
-
-      <h3>Dashboard</h3>
-
-      <p>Resource management will be added next.</p>
-
-      <button id="logoutBtn" type="button">
-        Logout
-      </button>
-
-    </section>
-
-  </main>
-
-  <!-- SUPABASE LIBRARY -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- PROJECT CONFIGURATION -->
-  <script src="./config.js"></script>
-
-  <!-- ADMIN FUNCTIONALITY -->
-  <script src="./admin.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./admin.js?v=4"></script>
 
 </body>
 </html>
