@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     SUPABASE_ANON_KEY
   );
 
-  // Your authorized admin account
   const ADMIN_USER_ID =
     "e0b31771-caea-4cbd-a1b3-90a71a34e73d";
 
@@ -57,7 +56,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
   // =====================================
-  // CREATE CANCEL EDIT BUTTON
+  // CANCEL EDIT BUTTON
   // =====================================
 
   const cancelEditBtn = document.createElement("button");
@@ -117,7 +116,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     addResourceBtn.textContent = "Add Resource +";
 
     cancelEditBtn.hidden = true;
-
   }
 
 
@@ -165,18 +163,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   // CHECK EXISTING SESSION
   // =====================================
 
-  const {
-    data: { session },
-    error: sessionError
-  } = await supabaseClient.auth.getSession();
+  try {
 
-  if (sessionError) {
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
 
-    showMessage(loginMessage, sessionError.message);
+    if (sessionError) {
 
-  } else if (session) {
+      showMessage(loginMessage, sessionError.message);
 
-    await showDashboard(session.user);
+    } else if (session) {
+
+      await showDashboard(session.user);
+    }
+
+  } catch (error) {
+
+    showMessage(loginMessage, error.message);
 
   }
 
@@ -205,23 +210,30 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     showMessage(loginMessage, "");
 
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
+    try {
 
-    loginBtn.disabled = false;
-    loginBtn.textContent = "Login ↗";
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
 
-    if (error) {
+      if (error) {
+        throw error;
+      }
+
+      await showDashboard(data.user);
+
+    } catch (error) {
 
       showMessage(loginMessage, error.message);
 
-      return;
-    }
+    } finally {
 
-    await showDashboard(data.user);
+      loginBtn.disabled = false;
+      loginBtn.textContent = "Login ↗";
+
+    }
 
   });
 
@@ -251,25 +263,32 @@ document.addEventListener("DOMContentLoaded", async () => {
       "Sending reset email..."
     );
 
-    const { error } =
-      await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo:
-          "https://karthikparri2013.github.io/editcrate/update-password.html"
-      });
+    try {
 
-    forgotPasswordBtn.disabled = false;
+      const { error } =
+        await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo:
+            "https://karthikparri2013.github.io/editcrate/update-password.html"
+        });
 
-    if (error) {
+      if (error) {
+        throw error;
+      }
+
+      showMessage(
+        loginMessage,
+        "Password reset email sent. Check your inbox."
+      );
+
+    } catch (error) {
 
       showMessage(loginMessage, error.message);
 
-      return;
-    }
+    } finally {
 
-    showMessage(
-      loginMessage,
-      "Password reset email sent. Check your inbox."
-    );
+      forgotPasswordBtn.disabled = false;
+
+    }
 
   });
 
@@ -282,26 +301,35 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     logoutBtn.disabled = true;
 
-    const { error } = await supabaseClient.auth.signOut();
+    try {
 
-    logoutBtn.disabled = false;
+      const { error } = await supabaseClient.auth.signOut();
 
-    if (error) {
+      if (error) {
+        throw error;
+      }
+
+      resetResourceForm();
+
+      adminResources = [];
+      adminResourceList.innerHTML = "";
+
+      showLogin();
+
+      showMessage(
+        loginMessage,
+        "Logged out successfully."
+      );
+
+    } catch (error) {
+
       alert(error.message);
-      return;
+
+    } finally {
+
+      logoutBtn.disabled = false;
+
     }
-
-    resetResourceForm();
-
-    adminResources = [];
-    adminResourceList.innerHTML = "";
-
-    showLogin();
-
-    showMessage(
-      loginMessage,
-      "Logged out successfully."
-    );
 
   });
 
@@ -321,19 +349,31 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     adminResourceList.innerHTML = "";
 
-    const {
-      data,
-      error
-    } = await supabaseClient
-      .from("resources")
-      .select(
-        "id, name, description, category, software, file_url, file_name, is_published, created_at"
-      )
-      .order("created_at", { ascending: false });
+    try {
 
-    refreshResourcesBtn.disabled = false;
+      const { data, error } = await supabaseClient
+        .from("resources")
+        .select(
+          "id, name, description, category, software, file_url, file_name, is_published, created_at"
+        )
+        .order("created_at", { ascending: false });
 
-    if (error) {
+      if (error) {
+        throw error;
+      }
+
+      adminResources = data || [];
+
+      renderAdminResources();
+
+      showMessage(
+        manageMessage,
+        `${adminResources.length} resource(s) found.`
+      );
+
+    } catch (error) {
+
+      console.error("LOAD ERROR:", error);
 
       showMessage(
         manageMessage,
@@ -348,23 +388,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         )
       );
 
-      return;
+    } finally {
+
+      refreshResourcesBtn.disabled = false;
+
     }
-
-    adminResources = data || [];
-
-    renderAdminResources();
-
-    showMessage(
-      manageMessage,
-      `${adminResources.length} resource(s) found.`
-    );
 
   }
 
 
   // =====================================
-  // RENDER RESOURCE MANAGEMENT CARDS
+  // RENDER RESOURCE CARDS
   // =====================================
 
   function renderAdminResources() {
@@ -387,51 +421,42 @@ document.addEventListener("DOMContentLoaded", async () => {
     adminResources.forEach(resource => {
 
       const card = document.createElement("article");
-
       card.className = "admin-resource-card";
 
-      // Resource name
       const title = createTextElement(
         "h3",
         "",
         resource.name
       );
 
-      // Description
       const description = createTextElement(
         "p",
         "",
         resource.description
       );
 
-      // Software
       const software = createTextElement(
         "p",
         "",
         "Software: " + resource.software
       );
 
-      // Category
       const category = createTextElement(
         "p",
         "",
         "Category: " + resource.category
       );
 
-      // File name
       const fileName = createTextElement(
         "p",
         "",
         "File: " + (resource.file_name || "Not specified")
       );
 
-      // Status
       const status = createTextElement(
         "span",
         "resource-status",
-        resource.is_published
-          ? "PUBLISHED"
-          : "UNPUBLISHED"
+        resource.is_published ? "PUBLISHED" : "UNPUBLISHED"
       );
 
       status.classList.add(
@@ -440,7 +465,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           : "status-unpublished"
       );
 
-      // Drive link
+      // Google Drive link
       const driveLink = document.createElement("a");
 
       driveLink.href = resource.file_url;
@@ -450,7 +475,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       // Action buttons
       const actions = document.createElement("div");
-
       actions.className = "resource-actions";
 
       const editBtn = document.createElement("button");
@@ -458,7 +482,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       editBtn.type = "button";
       editBtn.className = "edit-btn";
       editBtn.textContent = "Edit";
-
       editBtn.dataset.action = "edit";
       editBtn.dataset.id = resource.id;
 
@@ -479,7 +502,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       deleteBtn.type = "button";
       deleteBtn.className = "danger-btn";
       deleteBtn.textContent = "Delete";
-
       deleteBtn.dataset.action = "delete";
       deleteBtn.dataset.id = resource.id;
 
@@ -537,7 +559,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-
     const name =
       document.getElementById("resourceName").value.trim();
 
@@ -559,7 +580,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const isPublished =
       document.getElementById("resourcePublished").checked;
 
-
     if (!isValidDriveURL(fileURL)) {
 
       showMessage(
@@ -569,7 +589,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       return;
     }
-
 
     const resourceData = {
       name,
@@ -581,66 +600,68 @@ document.addEventListener("DOMContentLoaded", async () => {
       is_published: isPublished
     };
 
-
     addResourceBtn.disabled = true;
 
+    const wasEditing = Boolean(editingResourceId);
+
     addResourceBtn.textContent =
-      editingResourceId ? "Updating..." : "Saving...";
+      wasEditing ? "Updating..." : "Saving...";
 
     showMessage(resourceMessage, "Please wait...");
 
+    try {
 
-    let error;
+      let error;
 
-    if (editingResourceId) {
+      if (wasEditing) {
 
-      const result = await supabaseClient
-        .from("resources")
-        .update(resourceData)
-        .eq("id", editingResourceId);
+        const result = await supabaseClient
+          .from("resources")
+          .update(resourceData)
+          .eq("id", editingResourceId);
 
-      error = result.error;
+        error = result.error;
 
-    } else {
+      } else {
 
-      const result = await supabaseClient
-        .from("resources")
-        .insert(resourceData);
+        const result = await supabaseClient
+          .from("resources")
+          .insert(resourceData);
 
-      error = result.error;
+        error = result.error;
 
-    }
+      }
 
+      if (error) {
+        throw error;
+      }
 
-    addResourceBtn.disabled = false;
+      resetResourceForm();
 
-    addResourceBtn.textContent =
-      editingResourceId ? "Update Resource" : "Add Resource +";
+      showMessage(
+        resourceMessage,
+        wasEditing
+          ? "Resource updated successfully!"
+          : "Resource added successfully!"
+      );
 
+      await loadAdminResources();
 
-    if (error) {
+    } catch (error) {
 
       showMessage(
         resourceMessage,
         "Could not save resource: " + error.message
       );
 
-      return;
+    } finally {
+
+      addResourceBtn.disabled = false;
+
+      addResourceBtn.textContent =
+        editingResourceId ? "Update Resource" : "Add Resource +";
+
     }
-
-
-    const wasEditing = Boolean(editingResourceId);
-
-    resetResourceForm();
-
-    showMessage(
-      resourceMessage,
-      wasEditing
-        ? "Resource updated successfully!"
-        : "Resource added successfully!"
-    );
-
-    await loadAdminResources();
 
   });
 
@@ -662,7 +683,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
   // =====================================
-  // LOAD RESOURCE INTO EDIT FORM
+  // EDIT RESOURCE
   // =====================================
 
   function editResource(resource) {
@@ -715,39 +736,49 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const newStatus = !resource.is_published;
 
-    const {
-      error
-    } = await supabaseClient
-      .from("resources")
-      .update({
-        is_published: newStatus
-      })
-      .eq("id", resource.id);
+    showMessage(
+      manageMessage,
+      "Updating resource status..."
+    );
 
-    if (error) {
+    try {
+
+      const { error } = await supabaseClient
+        .from("resources")
+        .update({
+          is_published: newStatus
+        })
+        .eq("id", resource.id);
+
+      if (error) {
+        throw error;
+      }
+
+      showMessage(
+        manageMessage,
+        newStatus
+          ? "Resource published successfully!"
+          : "Resource unpublished successfully!"
+      );
+
+      await loadAdminResources();
+
+    } catch (error) {
+
+      console.error("PUBLISH ERROR:", error);
 
       showMessage(
         manageMessage,
         "Could not change status: " + error.message
       );
 
-      return;
     }
-
-    showMessage(
-      manageMessage,
-      newStatus
-        ? "Resource published successfully!"
-        : "Resource unpublished successfully!"
-    );
-
-    await loadAdminResources();
 
   }
 
 
   // =====================================
-  // DELETE RESOURCE
+  // DELETE RESOURCE - IMPROVED
   // =====================================
 
   async function deleteResource(resource) {
@@ -757,36 +788,86 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
 
     if (!confirmed) {
+      showMessage(manageMessage, "Deletion cancelled.");
       return;
-    }
-
-    const {
-      error
-    } = await supabaseClient
-      .from("resources")
-      .delete()
-      .eq("id", resource.id);
-
-    if (error) {
-
-      showMessage(
-        manageMessage,
-        "Could not delete resource: " + error.message
-      );
-
-      return;
-    }
-
-    if (editingResourceId === resource.id) {
-      resetResourceForm();
     }
 
     showMessage(
       manageMessage,
-      "Resource deleted successfully!"
+      "Deleting resource..."
     );
 
-    await loadAdminResources();
+    console.log(
+      "EDITCRATE: Attempting to delete:",
+      resource.id
+    );
+
+    try {
+
+      // Request deletion and return the deleted ID.
+      const { data, error } = await supabaseClient
+        .from("resources")
+        .delete()
+        .eq("id", resource.id)
+        .select("id");
+
+      if (error) {
+        throw error;
+      }
+
+      // Supabase may return no rows if RLS prevents
+      // the operation or the matching row is unavailable.
+      if (!data || data.length === 0) {
+
+        showMessage(
+          manageMessage,
+          "Nothing was deleted. Check the admin DELETE policy and resource ID."
+        );
+
+        console.warn(
+          "EDITCRATE: Delete returned zero rows."
+        );
+
+        return;
+      }
+
+      console.log(
+        "EDITCRATE: Deleted resource:",
+        data[0].id
+      );
+
+      if (editingResourceId === resource.id) {
+        resetResourceForm();
+      }
+
+      // Remove it from the local list immediately.
+      adminResources = adminResources.filter(
+        item => item.id !== resource.id
+      );
+
+      renderAdminResources();
+
+      showMessage(
+        manageMessage,
+        "Resource deleted successfully!"
+      );
+
+      // Reload from database to verify the result.
+      await loadAdminResources();
+
+    } catch (error) {
+
+      console.error(
+        "EDITCRATE DELETE ERROR:",
+        error
+      );
+
+      showMessage(
+        manageMessage,
+        "Delete failed: " + error.message
+      );
+
+    }
 
   }
 
@@ -797,9 +878,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   adminResourceList.addEventListener("click", async event => {
 
-    const button = event.target.closest("button[data-action]");
+    const button = event.target.closest(
+      "button[data-action]"
+    );
 
-    if (!button) {
+    if (!button || button.disabled) {
       return;
     }
 
@@ -808,6 +891,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
 
     if (!resource) {
+
+      showMessage(
+        manageMessage,
+        "Resource not found. Please refresh the list."
+      );
+
       return;
     }
 
@@ -825,8 +914,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     } else if (action === "delete") {
 
-      button.disabled = true;
-
+      // Do not disable before confirmation.
+      // deleteResource handles the confirmation itself.
       await deleteResource(resource);
 
     }
