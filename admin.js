@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const passwordInput = document.getElementById("password");
 
   const loginBtn = document.getElementById("loginBtn");
+  const forgotPasswordBtn =
+    document.getElementById("forgotPasswordBtn");
   const logoutBtn = document.getElementById("logoutBtn");
 
   const loginMessage = document.getElementById("loginMessage");
@@ -30,7 +32,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     passwordInput.value = "";
   }
 
-  // Check existing login
+  // Check existing session
   const { data: { session }, error } =
     await supabaseClient.auth.getSession();
 
@@ -47,13 +49,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const password = passwordInput.value;
 
     if (!email || !password) {
-      loginMessage.textContent = "Please enter email and password.";
+      loginMessage.textContent = "Enter your email and password.";
       return;
     }
 
     loginBtn.disabled = true;
-    loginBtn.textContent = "Logging in...";
-    loginMessage.textContent = "";
+    loginMessage.textContent = "Logging in...";
 
     const { data, error } =
       await supabaseClient.auth.signInWithPassword({
@@ -62,24 +63,51 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
 
     loginBtn.disabled = false;
-    loginBtn.textContent = "Login ↗";
 
     if (error) {
       loginMessage.textContent = error.message;
       return;
     }
 
+    loginMessage.textContent = "";
     showDashboard(data.user);
+  });
+
+  // FORGOT PASSWORD
+  forgotPasswordBtn.addEventListener("click", async () => {
+
+    const email = emailInput.value.trim();
+
+    if (!email) {
+      loginMessage.textContent =
+        "Enter your admin email first.";
+      return;
+    }
+
+    forgotPasswordBtn.disabled = true;
+    loginMessage.textContent = "Sending reset email...";
+
+    const { error } =
+      await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo:
+          "https://karthikparri2013.github.io/editcrate/update-password.html"
+      });
+
+    forgotPasswordBtn.disabled = false;
+
+    if (error) {
+      loginMessage.textContent = error.message;
+      return;
+    }
+
+    loginMessage.textContent =
+      "Password reset email sent! Check your inbox.";
   });
 
   // LOGOUT
   logoutBtn.addEventListener("click", async () => {
 
-    logoutBtn.disabled = true;
-
     const { error } = await supabaseClient.auth.signOut();
-
-    logoutBtn.disabled = false;
 
     if (error) {
       alert(error.message);
