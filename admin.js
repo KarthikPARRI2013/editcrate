@@ -1,11 +1,13 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
+  // SUPABASE CONNECTION
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
   );
 
+  // ELEMENTS
   const loginSection = document.getElementById("loginSection");
   const dashboard = document.getElementById("dashboard");
 
@@ -20,6 +22,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const loginMessage = document.getElementById("loginMessage");
   const adminEmail = document.getElementById("adminEmail");
 
+  const resourceForm = document.getElementById("resourceForm");
+  const addResourceBtn = document.getElementById("addResourceBtn");
+  const resourceMessage =
+    document.getElementById("resourceMessage");
+
+  // DASHBOARD
   function showDashboard(user) {
     loginSection.hidden = true;
     dashboard.hidden = false;
@@ -32,12 +40,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     passwordInput.value = "";
   }
 
-  // Check existing session
-  const { data: { session }, error } =
-    await supabaseClient.auth.getSession();
+  // CHECK EXISTING SESSION
+  const {
+    data: { session },
+    error: sessionError
+  } = await supabaseClient.auth.getSession();
 
-  if (error) {
-    loginMessage.textContent = error.message;
+  if (sessionError) {
+    loginMessage.textContent = sessionError.message;
   } else if (session) {
     showDashboard(session.user);
   }
@@ -49,7 +59,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const password = passwordInput.value;
 
     if (!email || !password) {
-      loginMessage.textContent = "Enter your email and password.";
+      loginMessage.textContent =
+        "Enter your email and password.";
       return;
     }
 
@@ -101,13 +112,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     loginMessage.textContent =
-      "Password reset email sent! Check your inbox.";
+      "Password reset email sent. Check your inbox.";
   });
 
   // LOGOUT
   logoutBtn.addEventListener("click", async () => {
 
+    logoutBtn.disabled = true;
+
     const { error } = await supabaseClient.auth.signOut();
+
+    logoutBtn.disabled = false;
 
     if (error) {
       alert(error.message);
@@ -116,6 +131,94 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     showLogin();
     loginMessage.textContent = "Logged out successfully.";
+  });
+
+  // ADD RESOURCE TO SUPABASE
+  resourceForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const {
+      data: { user },
+      error: userError
+    } = await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+      resourceMessage.textContent =
+        "Please log in again before adding resources.";
+      showLogin();
+      return;
+    }
+
+    const name =
+      document.getElementById("resourceName").value.trim();
+
+    const description =
+      document.getElementById("resourceDescription").value.trim();
+
+    const software =
+      document.getElementById("resourceSoftware").value;
+
+    const category =
+      document.getElementById("resourceCategory").value;
+
+    const fileURL =
+      document.getElementById("resourceURL").value.trim();
+
+    const fileName =
+      document.getElementById("resourceFileName").value.trim();
+
+    const isPublished =
+      document.getElementById("resourcePublished").checked;
+
+    // ACCEPT GOOGLE DRIVE LINKS ONLY
+    let driveURL;
+
+    try {
+      driveURL = new URL(fileURL);
+    } catch {
+      resourceMessage.textContent = "Enter a valid Google Drive link.";
+      return;
+    }
+
+    if (
+      driveURL.hostname !== "drive.google.com" &&
+      driveURL.hostname !== "docs.google.com"
+    ) {
+      resourceMessage.textContent =
+        "Please use a Google Drive share link.";
+      return;
+    }
+
+    addResourceBtn.disabled = true;
+    addResourceBtn.textContent = "Saving...";
+    resourceMessage.textContent = "Adding your resource...";
+
+    const { error } = await supabaseClient
+      .from("resources")
+      .insert({
+        name: name,
+        description: description,
+        software: software,
+        category: category,
+        file_url: fileURL,
+        file_name: fileName,
+        is_published: isPublished
+      });
+
+    addResourceBtn.disabled = false;
+    addResourceBtn.textContent = "Add Resource +";
+
+    if (error) {
+      resourceMessage.textContent =
+        "Could not save resource: " + error.message;
+      return;
+    }
+
+    resourceForm.reset();
+
+    resourceMessage.textContent =
+      "Resource added successfully!";
   });
 
 });
