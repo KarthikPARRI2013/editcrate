@@ -4,8 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>EDITCRATE | Admin Dashboard</title>
   <meta name="theme-color" content="#07110B">
+
   <link rel="stylesheet" href="./style.css">
 
   <style>
@@ -19,8 +21,17 @@
       box-shadow: 0 15px 60px rgba(0,0,0,.3);
     }
 
-    .admin-container h1 { color: #39FF70; }
-    .admin-container p { color: #A5B6AA; }
+    .admin-container h1 {
+      color: #39FF70;
+    }
+
+    .admin-container h2 {
+      color: #ffffff;
+    }
+
+    .admin-container p {
+      color: #A5B6AA;
+    }
 
     .admin-container input,
     .admin-container textarea,
@@ -70,11 +81,18 @@
       border: 1px solid #39FF70 !important;
     }
 
-    #dashboard { margin-top: 30px; }
-    #loginMessage, #resourceMessage { margin-top: 15px; }
+    #dashboard {
+      margin-top: 30px;
+    }
+
+    #loginMessage,
+    #resourceMessage,
+    #manageMessage {
+      margin-top: 15px;
+    }
 
     .checkbox-row {
-      display: flex;
+      display: flex !important;
       align-items: center;
       gap: 10px;
       margin: 20px 0;
@@ -85,11 +103,106 @@
       margin: 0;
     }
 
-    [hidden] { display: none !important; }
+    [hidden] {
+      display: none !important;
+    }
 
     hr {
-      border-color: #294735;
+      border: 0;
+      border-top: 1px solid #294735;
       margin: 30px 0;
+    }
+
+    /* RESOURCE MANAGEMENT */
+
+    .manage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .admin-resource-list {
+      display: grid;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .admin-resource-card {
+      padding: 20px;
+      background: #07110B;
+      border: 1px solid #294735;
+      border-radius: 12px;
+    }
+
+    .admin-resource-card h3 {
+      color: #B6FF5C;
+      margin: 0 0 10px;
+    }
+
+    .admin-resource-card p {
+      margin: 7px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .resource-status {
+      display: inline-block;
+      padding: 6px 10px;
+      margin-top: 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .status-published {
+      color: #39FF70;
+      background: rgba(57,255,112,.12);
+    }
+
+    .status-unpublished {
+      color: #FFD166;
+      background: rgba(255,209,102,.12);
+    }
+
+    .resource-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .resource-actions button {
+      margin: 0;
+      padding: 10px 14px;
+    }
+
+    .edit-btn {
+      background: #B6FF5C !important;
+    }
+
+    .danger-btn {
+      background: #ff6262 !important;
+      color: #180606 !important;
+    }
+
+    .empty-admin-state {
+      padding: 25px;
+      text-align: center;
+      border: 1px dashed #294735;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .admin-container {
+        margin: 25px auto;
+        padding: 22px;
+      }
+
+      .manage-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
   </style>
 </head>
@@ -103,34 +216,63 @@
 
   <!-- LOGIN -->
   <section id="loginSection">
+
     <h2>Admin Login</h2>
 
     <label for="email">Admin Email</label>
-    <input id="email" type="email" placeholder="Enter admin email">
+    <input
+      id="email"
+      type="email"
+      placeholder="Enter admin email"
+      autocomplete="username"
+      required
+    >
 
     <label for="password">Password</label>
-    <input id="password" type="password" placeholder="Enter password">
+    <input
+      id="password"
+      type="password"
+      placeholder="Enter password"
+      autocomplete="current-password"
+      required
+    >
 
-    <button id="loginBtn" type="button">Login ↗</button>
+    <button id="loginBtn" type="button">
+      Login ↗
+    </button>
+
     <br>
-    <button id="forgotPasswordBtn" class="secondary-btn" type="button">
+
+    <button
+      id="forgotPasswordBtn"
+      class="secondary-btn"
+      type="button"
+    >
       Forgot Password?
     </button>
 
-    <p id="loginMessage" role="status"></p>
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+
   </section>
+
 
   <!-- DASHBOARD -->
   <section id="dashboard" hidden>
 
     <h2>Welcome, Admin!</h2>
+
     <p id="adminEmail"></p>
 
-    <button id="logoutBtn" class="secondary-btn" type="button">
+    <button
+      id="logoutBtn"
+      class="secondary-btn"
+      type="button"
+    >
       Logout
     </button>
 
     <hr>
+
 
     <!-- ADD RESOURCE FORM -->
     <h2>Add New Resource</h2>
@@ -193,7 +335,10 @@
       >
 
       <label class="checkbox-row">
-        <input id="resourcePublished" type="checkbox">
+        <input
+          id="resourcePublished"
+          type="checkbox"
+        >
         Publish resource on website
       </label>
 
@@ -201,17 +346,65 @@
         Add Resource +
       </button>
 
-      <p id="resourceMessage" role="status"></p>
+      <p id="resourceMessage" role="status" aria-live="polite"></p>
 
     </form>
+
+
+    <hr>
+
+
+    <!-- MANAGE RESOURCES -->
+    <section id="manageResources">
+
+      <div class="manage-header">
+
+        <div>
+          <h2>Manage Resources</h2>
+          <p>Edit, publish, unpublish or delete your resources.</p>
+        </div>
+
+        <button
+          id="refreshResourcesBtn"
+          class="secondary-btn"
+          type="button"
+        >
+          Refresh Resources ↻
+        </button>
+
+      </div>
+
+      <div
+        id="adminResourceList"
+        class="admin-resource-list"
+        aria-live="polite"
+      >
+        <div class="empty-admin-state">
+          <p>Resources will appear here after loading.</p>
+        </div>
+      </div>
+
+      <p
+        id="manageMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </section>
 
   </section>
 
 </main>
 
+
+<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- PROJECT CONFIGURATION -->
 <script src="./config.js"></script>
-<script src="./admin.js?v=4"></script>
+
+<!-- ADMIN FUNCTIONALITY -->
+<script src="./admin.js?v=5"></script>
 
 </body>
 </html>
