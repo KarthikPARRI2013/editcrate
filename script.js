@@ -1,11 +1,11 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
   // =====================================
   // EDITCRATE RESOURCE DATABASE
   // =====================================
 
-  const resources = [
+  let resources = [
 
     // EDITCRATE ORIGINAL UPLOADS
     {
@@ -311,6 +311,112 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // =====================================
+  // LOAD PUBLISHED RESOURCES FROM SUPABASE
+  // =====================================
+
+  async function loadSupabaseResources() {
+
+    try {
+
+      if (
+        !window.supabase ||
+        typeof SUPABASE_URL === "undefined" ||
+        typeof SUPABASE_ANON_KEY === "undefined"
+      ) {
+        throw new Error(
+          "Supabase configuration is missing."
+        );
+      }
+
+      const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+      );
+
+      const { data, error } = await supabaseClient
+        .from("resources")
+        .select(
+          "name, description, category, software, file_url, file_name"
+        )
+        .eq("is_published", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        throw error;
+      }
+
+      const databaseResources = (data || []).map(resource => {
+
+        // Make After Effects animation presets
+        // work with the existing Presets filter.
+        const normalizedCategory =
+          resource.category === "animation-presets"
+            ? "presets"
+            : resource.category;
+
+        return {
+          name: resource.name,
+          description: resource.description || "",
+          category: normalizedCategory,
+          software: resource.software,
+          url: resource.file_url,
+          download: true,
+          fileName: resource.file_name || ""
+        };
+
+      }).filter(resource => {
+
+        return (
+          resource.name &&
+          resource.category &&
+          resource.software &&
+          resource.url &&
+          softwareCategories[resource.software]
+        );
+
+      });
+
+      // Avoid duplicate resource names for the same software.
+      const existingResources = new Set(
+        resources.map(resource =>
+          `${resource.name.toLowerCase()}-${resource.software}`
+        )
+      );
+
+      const uniqueResources = databaseResources.filter(resource => {
+
+        const key =
+          `${resource.name.toLowerCase()}-${resource.software}`;
+
+        if (existingResources.has(key)) {
+          return false;
+        }
+
+        existingResources.add(key);
+
+        return true;
+      });
+
+      resources.push(...uniqueResources);
+
+      console.log(
+        "EDITCRATE: Supabase resources loaded:",
+        uniqueResources.length
+      );
+
+    } catch (error) {
+
+      console.error(
+        "EDITCRATE: Could not load Supabase resources:",
+        error.message
+      );
+
+    }
+
+  }
+
+
+  // =====================================
   // RENDER CATEGORY CARDS
   // =====================================
 
@@ -465,8 +571,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (resource.download) {
 
         link.textContent = "Download ↓";
-
-        // Open the Google Drive sharing page
         link.href = resource.url;
 
       } else {
@@ -667,6 +771,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // INITIALIZE EDITCRATE
   // =====================================
 
+  // Load database resources before rendering.
+  await loadSupabaseResources();
+
+  // Render the default Premiere Pro library.
   setSoftware("premiere");
 
   console.log("EDITCRATE loaded successfully!");
