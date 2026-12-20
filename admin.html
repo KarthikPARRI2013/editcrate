@@ -21,17 +21,9 @@
       box-shadow: 0 15px 60px rgba(0,0,0,.3);
     }
 
-    .admin-container h1 {
-      color: #39FF70;
-    }
-
-    .admin-container h2 {
-      color: #ffffff;
-    }
-
-    .admin-container p {
-      color: #A5B6AA;
-    }
+    .admin-container h1 { color: #39FF70; }
+    .admin-container h2 { color: #fff; }
+    .admin-container p { color: #A5B6AA; }
 
     .admin-container input,
     .admin-container textarea,
@@ -81,9 +73,11 @@
       border: 1px solid #39FF70 !important;
     }
 
-    #dashboard {
-      margin-top: 30px;
+    .admin-container [hidden] {
+      display: none !important;
     }
+
+    #dashboard { margin-top: 30px; }
 
     #loginMessage,
     #resourceMessage,
@@ -103,14 +97,50 @@
       margin: 0;
     }
 
-    [hidden] {
-      display: none !important;
-    }
-
     hr {
       border: 0;
       border-top: 1px solid #294735;
       margin: 30px 0;
+    }
+
+    /* PREMIUM SETTINGS */
+
+    .access-panel {
+      padding: 20px;
+      margin: 20px 0;
+      background: #07110B;
+      border: 1px solid #294735;
+      border-radius: 12px;
+    }
+
+    .access-panel h3 {
+      color: #B6FF5C;
+      margin-top: 0;
+    }
+
+    .access-note {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .premium-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: rgba(255,209,102,.12);
+      color: #FFD166;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .free-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: rgba(57,255,112,.12);
+      color: #39FF70;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     /* RESOURCE MANAGEMENT */
@@ -237,9 +267,7 @@
       required
     >
 
-    <button id="loginBtn" type="button">
-      Login ↗
-    </button>
+    <button id="loginBtn" type="button">Login ↗</button>
 
     <br>
 
@@ -280,6 +308,7 @@
     <form id="resourceForm">
 
       <label for="resourceName">Resource Name</label>
+
       <input
         id="resourceName"
         type="text"
@@ -287,14 +316,18 @@
         required
       >
 
+
       <label for="resourceDescription">Description</label>
+
       <textarea
         id="resourceDescription"
         placeholder="Describe your resource..."
         required
       ></textarea>
 
+
       <label for="resourceSoftware">Editing Software</label>
+
       <select id="resourceSoftware" required>
         <option value="">Select software</option>
         <option value="premiere">Premiere Pro</option>
@@ -302,7 +335,9 @@
         <option value="davinci">DaVinci Resolve</option>
       </select>
 
+
       <label for="resourceCategory">Resource Category</label>
+
       <select id="resourceCategory" required>
         <option value="">Select category</option>
         <option value="plugins">Plugins</option>
@@ -318,21 +353,94 @@
         <option value="effects">Effects</option>
       </select>
 
-      <label for="resourceURL">Google Drive Share Link</label>
-      <input
-        id="resourceURL"
-        type="url"
-        placeholder="https://drive.google.com/file/d/..."
-        required
-      >
+
+      <!-- RESOURCE ACCESS TYPE -->
+      <div class="access-panel">
+
+        <h3>Resource Access</h3>
+
+        <label for="resourceAccessType">
+          Select Access Type
+        </label>
+
+        <select id="resourceAccessType" required>
+          <option value="free">Free Resource</option>
+          <option value="premium">Premium Resource</option>
+        </select>
+
+
+        <!-- FREE RESOURCE -->
+        <div id="freeResourceFields">
+
+          <span class="free-badge">FREE DOWNLOAD</span>
+
+          <label for="resourceURL">
+            Google Drive Share Link
+          </label>
+
+          <input
+            id="resourceURL"
+            type="url"
+            placeholder="https://drive.google.com/file/d/..."
+            required
+          >
+
+          <p class="access-note">
+            This link is used for direct free downloads.
+          </p>
+
+        </div>
+
+
+        <!-- PREMIUM RESOURCE -->
+        <div id="premiumResourceFields" hidden>
+
+          <span class="premium-badge">PREMIUM ACCESS</span>
+
+          <label for="resourcePrice">
+            Price (Indian Rupees ₹)
+          </label>
+
+          <input
+            id="resourcePrice"
+            type="number"
+            min="1"
+            max="100000"
+            step="0.01"
+            placeholder="Example: 99"
+          >
+
+          <label for="premiumResourceURL">
+            Private Google Drive Download Link
+          </label>
+
+          <input
+            id="premiumResourceURL"
+            type="url"
+            placeholder="https://drive.google.com/file/d/..."
+            disabled
+          >
+
+          <p class="access-note">
+            This is a private download link. It must be saved
+            only in the protected premium_resource_files table,
+            never in the public resources table.
+          </p>
+
+        </div>
+
+      </div>
+
 
       <label for="resourceFileName">File Name</label>
+
       <input
         id="resourceFileName"
         type="text"
         placeholder="Example: Cinematic_LUTs.zip"
         required
       >
+
 
       <label class="checkbox-row">
         <input
@@ -342,11 +450,16 @@
         Publish resource on website
       </label>
 
+
       <button id="addResourceBtn" type="submit">
         Add Resource +
       </button>
 
-      <p id="resourceMessage" role="status" aria-live="polite"></p>
+      <p
+        id="resourceMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
 
     </form>
 
@@ -403,8 +516,61 @@
 <!-- PROJECT CONFIGURATION -->
 <script src="./config.js"></script>
 
+
+<!-- RESOURCE ACCESS TYPE TOGGLE -->
+<script>
+  const accessType =
+    document.getElementById("resourceAccessType");
+
+  const freeFields =
+    document.getElementById("freeResourceFields");
+
+  const premiumFields =
+    document.getElementById("premiumResourceFields");
+
+  const freeURL =
+    document.getElementById("resourceURL");
+
+  const premiumURL =
+    document.getElementById("premiumResourceURL");
+
+  const priceInput =
+    document.getElementById("resourcePrice");
+
+  function updateAccessFields() {
+
+    const isPremium = accessType.value === "premium";
+
+    freeFields.hidden = isPremium;
+    premiumFields.hidden = !isPremium;
+
+    freeURL.required = !isPremium;
+    freeURL.disabled = isPremium;
+
+    premiumURL.required = isPremium;
+    premiumURL.disabled = !isPremium;
+
+    priceInput.required = isPremium;
+    priceInput.disabled = !isPremium;
+
+    if (!isPremium) {
+      priceInput.value = "";
+      premiumURL.value = "";
+    }
+
+  }
+
+  accessType.addEventListener(
+    "change",
+    updateAccessFields
+  );
+
+  updateAccessFields();
+</script>
+
+
 <!-- ADMIN FUNCTIONALITY -->
-<script src="./admin.js?v=5"></script>
+<script src="./admin.js?v=6"></script>
 
 </body>
 </html>
