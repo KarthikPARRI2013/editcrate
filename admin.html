@@ -1,31 +1,151 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EDITCRATE | Admin</title>
+
+  <title>EDITCRATE | Admin Dashboard</title>
+
+  <meta name="theme-color" content="#07110B">
+
   <link rel="stylesheet" href="./style.css">
+
+  <style>
+    .admin-container {
+      width: min(92%, 650px);
+      margin: 100px auto;
+      padding: 35px;
+      background: #102319;
+      border: 1px solid rgba(57,255,112,.2);
+      border-radius: 18px;
+      box-shadow: 0 15px 60px rgba(0,0,0,.3);
+    }
+
+    .admin-container h1 {
+      color: #39FF70;
+      margin-bottom: 10px;
+    }
+
+    .admin-container p {
+      color: #A5B6AA;
+    }
+
+    .admin-container input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 15px 0;
+      padding: 15px;
+      border: 1px solid #294735;
+      border-radius: 8px;
+      background: #07110B;
+      color: white;
+      font-size: 15px;
+    }
+
+    .admin-container button {
+      padding: 13px 22px;
+      border: none;
+      border-radius: 8px;
+      background: #39FF70;
+      color: #07110B;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .admin-container button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #dashboard {
+      margin-top: 30px;
+    }
+
+    #loginMessage {
+      margin-top: 15px;
+    }
+
+    .admin-label {
+      display: block;
+      margin-top: 20px;
+      color: #B6FF5C;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
+
 <body>
 
   <main class="admin-container">
+
     <h1>EDITCRATE ADMIN</h1>
-    <p>Manage your editing resources.</p>
+    <p>CREATE. MANAGE. ELEVATE.</p>
 
+    <!-- LOGIN SECTION -->
     <section id="loginSection">
+
       <h2>Admin Login</h2>
-      <input id="email" type="email" placeholder="Admin email">
-      <input id="password" type="password" placeholder="Password">
-      <button id="loginBtn">Login</button>
-      <p id="loginMessage"></p>
+
+      <label class="admin-label" for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        placeholder="Enter admin email"
+        autocomplete="username"
+        required
+      >
+
+      <label class="admin-label" for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginBtn" type="button">Login ↗</button>
+
+      <p id="loginMessage" role="status" aria-live="polite"></p>
+
     </section>
 
+    <!-- DASHBOARD SECTION -->
     <section id="dashboard" hidden>
-      <h2>Dashboard</h2>
-      <button id="logoutBtn">Logout</button>
-      <p>Resource management will be added next.</p>
+
+      <h2>Welcome, Admin!</h2>
+
+      <p>You are successfully logged in.</p>
+
+      <p id="adminEmail"></p>
+
+      <hr>
+
+      <h3>Dashboard</h3>
+
+      <p>Resource management will be added in the next step.</p>
+
+      <button id="logoutBtn" type="button">
+        Logout
+      </button>
+
     </section>
+
   </main>
+
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- PROJECT CONFIGURATION -->
+  <script src="./config.js"></script>
+
+  <!-- ADMIN FUNCTIONALITY -->
+  <script src="./admin.js"></script>
 
 </body>
 </html>
